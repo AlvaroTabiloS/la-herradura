@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de Matrícula 2025 - Colegio La Herradura</title>
+    <title>Formulario de Matrícula 2027 - Colegio La Herradura</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/form.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -22,7 +22,7 @@
 
     <div class="container">
         <header>
-            <h1>Formulario de Matrícula 2026 Colegio La Herradura </h1>
+            <h1>Formulario de Matrícula 2027 Colegio La Herradura </h1>
             <p class="description">Por favor, complete toda la información solicitada.</p>
             <p class="description"> Si alguna sección no aplica o no tiene la información disponible, deje el campo en blanco o escriba "ninguna" si lo considera necesario. Recuerde que la fecha para la firma del documento será avisada a través de los medios correspondientes.</p>
             <p class="description btn-danger">Importante: Al finalizar, asegúrese de enviar el formulario y esperar la confirmacion para que su matrícula sea registrada correctamente.</p>
@@ -179,7 +179,7 @@
                         
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="etnia" class="required">Etnia:</label>
+                                <label for="etnia">Etnia:</label>
                                 <input type="text" id="etnia" name="etnia" placeholder="Si no tiene escribir 'ninguna'" required>
                             </div>
                             
@@ -190,7 +190,7 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="cultoReligioso" class="required">Culto religioso:</label>
+                            <label for="cultoReligioso" >Culto religioso:</label>
                             <input type="text" id="cultoReligioso" name="cultoReligioso" required>
                         </div>
                     </div>
@@ -441,18 +441,18 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="alumnoCategoria" class="required">Alumno/a:</label>
+                            <label for="alumnoCategoria" ">Alumno/a:</label>
                             <div class="radio-group">
                                 <div class="radio-item">
-                                    <input type="radio" id="prioritario" name="alumnoCategoria" value="Prioritario" required>
+                                    <input type="radio" id="prioritario" name="alumnoCategoria" value="Prioritario" >
                                     <label for="prioritario">Prioritario</label>
                                 </div>
                                 <div class="radio-item">
-                                    <input type="radio" id="preferente" name="alumnoCategoria" value="Preferente" required>
+                                    <input type="radio" id="preferente" name="alumnoCategoria" value="Preferente" >
                                     <label for="preferente">Preferente</label>
                                 </div>
                                 <div class="radio-item">
-                                    <input type="radio" id="sinInformacion" name="alumnoCategoria" value="Sin información" required>
+                                    <input type="radio" id="sinInformacion" name="alumnoCategoria" value="Sin información" >
                                     <label for="sinInformacion">Sin información</label>
                                 </div>
                             </div>
@@ -700,6 +700,10 @@
                                     <input type="checkbox" id="problemaColumna" name="problemaColumna" value="SI">
                                     <label for="problemaColumna">Columna</label>
                                 </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="sinAntecedentes" name="sinAntecedentes" value="SI">
+                                    <label for="sinAntecedentes">Sin Antecedentes</label>
+                                </div>
                             </div>
                         </div>
                         
@@ -785,18 +789,18 @@
                         
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="peso" class="required">Peso(kg):</label>
-                                <input type="number" id="peso" name="peso" min="0" step="0.1" required>
+                                <label for="peso" >Peso(kg):</label>
+                                <input type="number" id="peso" name="peso" min="0" step="0.1" >
                             </div>
                             
                             <div class="form-group">
-                                <label for="talla" class="required">Talla(cm):</label>
-                                <input type="number" id="talla" name="talla" min="0" required>
+                                <label for="talla">Talla(cm):</label>
+                                <input type="number" id="talla" name="talla" min="0" >
                             </div>
                             
                             <div class="form-group">
-                                <label for="grupoSanguineo" class="required">Grupo Sanguíneo:</label>
-                                <input type="text" id="grupoSanguineo" name="grupoSanguineo" required>
+                                <label for="grupoSanguineo">Grupo Sanguíneo:</label>
+                                <input type="text" id="grupoSanguineo" name="grupoSanguineo" >
                             </div>
                         </div>
                     </div>
