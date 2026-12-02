@@ -133,15 +133,6 @@ El sistema maneja **datos personales y de salud de menores de edad**, por lo que
 
 ---
 
-## Pendientes y mejoras sugeridas
-
-- Actualizar los textos "2025" a "2027" en `index.html`, `administracion.html`, `config-gsheets.html` y `js/config.js`.
-- Reemplazar la autenticación del administrador por una solución segura.
-- Alinear los campos obligatorios definidos en `js/form.js` (plantillas JS) con los del HTML.
-- Validar el dígito verificador del RUT (hoy solo se revisa el largo).
-- Evitar duplicar datos en `localStorage` o borrarlos tras el envío exitoso.
-
----
 
 ## Autor
 
