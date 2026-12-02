@@ -6,7 +6,272 @@
     <title>Formulario de Matrícula 2027 - Colegio La Herradura</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/form.css">
-    <link rel="stylesheet" href="css/mobile.css">
+    <style>
+/* css/mobile.css - Ajustes de visualización para móvil y tablet
+   Cargar DESPUÉS de styles.css y form.css */
+
+/* ---------- Correcciones generales (todos los tamaños) ---------- */
+html { -webkit-text-size-adjust: 100%; }
+
+/* styles.css aplica width:100% a TODOS los input; eso deforma radios y checkboxes */
+input[type="radio"],
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+.checkbox-item,
+.radio-item { gap: 10px; }
+
+.checkbox-item label,
+.radio-item label {
+    margin-bottom: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Declaraciones largas: el check queda arriba, alineado con la primera línea */
+.checkbox-item { align-items: flex-start; }
+.checkbox-item input[type="checkbox"] { margin-top: 3px; }
+
+select,
+input[type="date"] {
+    background-color: #fff;
+    min-height: 46px;
+}
+
+/* El botón del menú solo existe en móvil */
+.tabs-toggle { display: none; }
+
+/* ---------- Tablet y móvil ---------- */
+@media (max-width: 768px) {
+
+    .container {
+        padding: 10px;
+        padding-left: max(10px, env(safe-area-inset-left));
+        padding-right: max(10px, env(safe-area-inset-right));
+    }
+
+    /* Encabezado */
+    header {
+        padding: 18px 14px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+        line-height: 1.25;
+        margin-bottom: 8px;
+    }
+
+    .description {
+        font-size: 0.95rem;
+        line-height: 1.45;
+        margin-bottom: 8px;
+    }
+
+    .description.btn-danger {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 6px;
+        text-align: left;
+        transform: none;
+        box-shadow: none;
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+
+    /* Mensajes de error/éxito siempre visibles al validar */
+    .alert {
+        position: sticky;
+        top: 8px;
+        z-index: 30;
+        font-size: 0.95rem;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Menú retráctil de secciones */
+    .tabs-nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        margin: 0 -10px 15px;
+        padding: 8px 10px;
+        background: #f5f7fa;
+    }
+
+    .tabs-toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 13px 14px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .tabs-toggle:hover { transform: none; }
+
+    .tabs-toggle-icon { font-size: 1.2rem; line-height: 1; }
+    .tabs-toggle-label { flex: 1; line-height: 1.25; }
+    .tabs-toggle-arrow { transition: transform 0.2s; }
+    .tabs-toggle.open .tabs-toggle-arrow { transform: rotate(180deg); }
+
+    .tabs {
+        display: none;
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        top: calc(100% - 2px);
+        flex-direction: column;
+        flex-wrap: nowrap;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: 70vh;
+        margin: 0;
+        padding: 6px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .tabs.open { display: flex; }
+
+    .tabs .tab,
+    .tabs .tab.active {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        padding: 13px 14px;
+        font-size: 0.95rem;
+        text-align: left;
+        white-space: normal;
+        border-bottom: none;
+        border-left: 4px solid transparent;
+        border-radius: 6px;
+    }
+
+    .tabs .tab.active {
+        background: #eaf2f8;
+        border-left-color: var(--primary);
+        color: var(--primary);
+    }
+
+    /* Secciones */
+    .form-section {
+        padding: 16px 14px;
+        margin-bottom: 18px;
+        border-radius: 8px;
+    }
+
+    .form-section h3 {
+        display: flex;
+        align-items: center;
+        font-size: 1.05rem;
+        line-height: 1.3;
+        margin-bottom: 16px;
+    }
+
+    .section-counter {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        font-size: 0.9rem;
+    }
+
+    /* Filas: una columna, cada campo ocupa todo el ancho */
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 0;
+    }
+
+    .form-row .form-group {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 16px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+        font-size: 0.95rem;
+        line-height: 1.35;
+    }
+
+    /* 16px evita el zoom automático de iOS al enfocar un campo */
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+        min-height: 46px;
+        padding: 11px 12px;
+    }
+
+    textarea { min-height: 90px; }
+
+    /* Radios y checks como "botones" fáciles de tocar */
+    .radio-group,
+    .checkbox-group {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .radio-group .radio-item,
+    .checkbox-group .checkbox-item {
+        padding: 10px 12px;
+        border: 1px solid #e1e5e8;
+        border-radius: 8px;
+        background: #fafbfc;
+        align-items: center;
+    }
+
+    /* Botones de navegación: "Siguiente/Enviar" arriba, "Anterior" abajo */
+    .actions,
+    .tab-content .actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .actions .btn,
+    .navigation-buttons .btn {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 16px;
+        font-size: 1rem;
+    }
+
+    .navigation-buttons {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .btn:hover { transform: none; }
+}
+
+/* ---------- Móviles pequeños ---------- */
+@media (max-width: 400px) {
+    h1 { font-size: 1.2rem; }
+    .description { font-size: 0.9rem; }
+    .form-section { padding: 14px 12px; }
+}
+
+    </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <!-- En formulario.html y administracion.html, agregar: -->
 <script src="js/utils.js"></script>
@@ -58,7 +323,13 @@
         <div id="form-alert" class="alert hidden"></div>
         
 <form id="matricula-form">
-                <div class="tabs">
+                <div class="tabs-nav">
+                <button type="button" id="tabs-toggle" class="tabs-toggle" aria-expanded="false" aria-controls="tabs-menu">
+                    <span class="tabs-toggle-icon">&#9776;</span>
+                    <span id="tabs-toggle-label" class="tabs-toggle-label">1. Datos del Alumno</span>
+                    <span class="tabs-toggle-arrow">&#9662;</span>
+                </button>
+                <div class="tabs" id="tabs-menu">
                     <div class="tab active" data-tab="datos-alumno">1. Datos del Alumno</div>
                     <div class="tab" data-tab="antecedentes-familiares">2. Antecedentes Familiares</div>
                     <div class="tab" data-tab="antecedentes-sociales">3. Antecedentes Sociales</div>
@@ -66,6 +337,7 @@
                     <div class="tab" data-tab="academicos">5. Antecedentes Académicos</div>
                     <div class="tab" data-tab="salud">6. Antecedentes de Salud</div>
                     <div class="tab" data-tab="verificacion">7. Verificación</div>
+                </div>
                 </div>
                 
                 <!-- Sección 1: Datos del Alumno -->
@@ -943,15 +1215,44 @@
                 });
             }
 
-            // Móvil: mantener visible la pestaña activa en la barra de pestañas
-            document.addEventListener('click', function() {
-                setTimeout(function() {
-                    const activa = document.querySelector('.tab.active');
-                    if (activa && activa.scrollIntoView) {
-                        activa.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+            // Menú retráctil de secciones (móvil)
+            const toggle = document.getElementById('tabs-toggle');
+            const menu = document.getElementById('tabs-menu');
+            const label = document.getElementById('tabs-toggle-label');
+
+            function cerrarMenu() {
+                if (!menu || !toggle) return;
+                menu.classList.remove('open');
+                toggle.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+
+            function actualizarEtiqueta() {
+                const activa = document.querySelector('.tab.active');
+                if (activa && label) label.textContent = activa.textContent.trim();
+            }
+
+            if (toggle && menu) {
+                toggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const abierto = menu.classList.toggle('open');
+                    toggle.classList.toggle('open', abierto);
+                    toggle.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+                });
+
+                document.addEventListener('click', function(e) {
+                    // Cerrar al elegir una sección o al tocar fuera del menú
+                    if (e.target.classList.contains('tab') || !e.target.closest('.tabs-nav')) {
+                        cerrarMenu();
                     }
-                }, 50);
-            });
+                    // Esperar a que form.js cambie la pestaña y actualizar el título
+                    setTimeout(actualizarEtiqueta, 60);
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') cerrarMenu();
+                });
+            }
         });
     </script>
 </body>
