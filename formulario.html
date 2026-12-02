@@ -323,6 +323,19 @@ input[type="date"] {
         <div id="form-alert" class="alert hidden"></div>
         
 <form id="matricula-form">
+            <!-- Aviso de Privacidad y Protección de Datos -->
+        <div class="form-section" id="aviso-privacidad" style="background-color: #f8f9fa; border-left: 4px solid var(--primary, #0056b3); margin-bottom: 20px;">
+            <h3 style="margin-top: 0;">Aviso de Privacidad y Tratamiento de Datos Personales</h3>
+            <p style="font-size: 0.92rem; line-height: 1.5; margin-bottom: 10px;">
+                <strong>Colegio La Herradura</strong>, en su calidad de responsable del tratamiento, informa que los datos personales solicitados en este formulario serán tratados conforme a la legislación chilena vigente sobre protección de datos personales (Ley N° 19.628 y sus modificaciones introducidas por la Ley N° 21.719).
+            </p>
+            <ul style="font-size: 0.9rem; line-height: 1.45; margin-bottom: 10px; padding-left: 20px;">
+                <li><strong>Finalidad:</strong> Gestionar el proceso de matrícula 2027, mantener comunicación con el apoderado, resguardar la seguridad y el bienestar del estudiante en el ámbito escolar y cumplir con las obligaciones legales propias de la función educativa.</li>
+                <li><strong>Datos sensibles y carácter facultativo:</strong> Los antecedentes sobre religión, origen étnico, situación de salud o condiciones socioeconómicas constituyen datos sensibles o de especial resguardo. Salvo aquellos exigidos por ley o indispensables para emergencias médicas, su entrega es <strong>voluntaria</strong> y no condiciona el derecho a matrícula.</li>
+                <li><strong>Seguridad y destinatarios:</strong> Los datos se resguardan bajo medidas de confidencialidad y solo se compartirán con organismos públicos o plataformas institucionales cuando exista habilitación legal o finalidad educativa declarada.</li>
+                <li><strong>Derechos ARCOP:</strong> El titular o apoderado podrá ejercer gratuitamente sus derechos de <em>acceso, rectificación, supresión, oposición, portabilidad y bloqueo</em>, así como revocar autorizaciones no obligatorias, a través de los canales oficiales del Establecimiento.</li>
+            </ul>
+        </div>
                 <div class="tabs-nav">
                 <button type="button" id="tabs-toggle" class="tabs-toggle" aria-expanded="false" aria-controls="tabs-menu">
                     <span class="tabs-toggle-icon">&#9776;</span>
@@ -452,8 +465,8 @@ input[type="date"] {
                         
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="etnia">Etnia:</label>
-                                <input type="text" id="etnia" name="etnia" placeholder="Si no tiene escribir 'ninguna'" required>
+                                <label for="etnia">Etnia (Opcional - dato sensible):</label>
+                                <input type="text" id="etnia" name="etnia" placeholder="Campo voluntario (puede dejarlo en blanco)">
                             </div>
                             
                             <div class="form-group">
@@ -461,10 +474,10 @@ input[type="date"] {
                                 <input type="tel" id="celularEmergencia" name="celularEmergencia" required>
                             </div>
                         </div>
-                        
+
                         <div class="form-group">
-                            <label for="cultoReligioso" >Culto religioso:</label>
-                            <input type="text" id="cultoReligioso" name="cultoReligioso" required>
+                            <label for="cultoReligioso">Culto religioso (Opcional - dato sensible):</label>
+                            <input type="text" id="cultoReligioso" name="cultoReligioso" placeholder="Campo voluntario (puede dejarlo en blanco)">
                         </div>
                     </div>
                     
@@ -953,7 +966,9 @@ input[type="date"] {
                 <div class="tab-content" id="salud">
                     <div class="form-section">
                         <h3><span class="section-counter">6</span> Antecedentes de Salud del Alumno/a</h3>
-                        
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">
+                            <em>Nota: Los antecedentes de salud son datos sensibles tratados con estricta confidencialidad, destinados exclusivamente a la prevención, cuidado y atención de emergencias del estudiante dentro del establecimiento.</em>
+                        </p>
                         <div class="form-group">
                             <label>Problemas de salud:</label>
                             <div class="checkbox-group">

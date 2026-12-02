@@ -365,8 +365,8 @@ function generateDatosAlumnoSection() {
             
             <div class="form-row">
                 <div class="form-group">
-                    <label for="etnia" class="required">Etnia:</label>
-                    <input type="text" id="etnia" name="etnia" placeholder="Si no tiene escribir 'ninguna'" required>
+                    <label for="etnia">Etnia:</label>
+                    <input type="text" id="etnia" name="etnia" placeholder="Si no tiene escribir 'ninguna'">
                 </div>
                 
                 <div class="form-group">
@@ -376,8 +376,8 @@ function generateDatosAlumnoSection() {
             </div>
             
             <div class="form-group">
-                <label for="cultoReligioso" class="required">Culto religioso:</label>
-                <input type="text" id="cultoReligioso" name="cultoReligioso" required>
+                <label for="cultoReligioso">Culto religioso:</label>
+                <input type="text" id="cultoReligioso" name="cultoReligioso">
             </div>
         </div>
         
@@ -616,8 +616,8 @@ function generateAntecedentesSocialesSection() {
             
             <div class="form-row">
                 <div class="form-group">
-                    <label for="registroSocialHogares" class="required">Tiene registro social de hogares:</label>
-                    <select id="registroSocialHogares" name="registroSocialHogares" required>
+                    <label for="registroSocialHogares">Tiene registro social de hogares:</label>
+                    <select id="registroSocialHogares" name="registroSocialHogares">
                         <option value="">Seleccione</option>
                         <option value="SI">SI</option>
                         <option value="NO">NO</option>
@@ -631,18 +631,18 @@ function generateAntecedentesSocialesSection() {
             </div>
             
             <div class="form-group">
-                <label for="alumnoCategoria" class="required">Alumno/a:</label>
+                <label for="alumnoCategoria">Alumno/a:</label>
                 <div class="radio-group">
                     <div class="radio-item">
-                        <input type="radio" id="prioritario" name="alumnoCategoria" value="Prioritario" required>
+                        <input type="radio" id="prioritario" name="alumnoCategoria" value="Prioritario">
                         <label for="prioritario">Prioritario</label>
                     </div>
                     <div class="radio-item">
-                        <input type="radio" id="preferente" name="alumnoCategoria" value="Preferente" required>
+                        <input type="radio" id="preferente" name="alumnoCategoria" value="Preferente">
                         <label for="preferente">Preferente</label>
                     </div>
                     <div class="radio-item">
-                        <input type="radio" id="sinInformacion" name="alumnoCategoria" value="Sin información" required>
+                        <input type="radio" id="sinInformacion" name="alumnoCategoria" value="Sin información">
                         <label for="sinInformacion">Sin información</label>
                     </div>
                 </div>
@@ -707,8 +707,8 @@ function generateAntecedentesSocialesSection() {
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="perteneceProgramaSocial" class="required">Pertenece algún Programa Social (Junaeb, Chile Solidario, Organismo colaborador del Sename u otro):</label>
-                        <select id="perteneceProgramaSocial" name="perteneceProgramaSocial" required>
+                        <label for="perteneceProgramaSocial">Pertenece algún Programa Social (Junaeb, Chile Solidario, Organismo colaborador del Sename u otro):</label>
+                        <select id="perteneceProgramaSocial" name="perteneceProgramaSocial">
                             <option value="">Seleccione</option>
                             <option value="SI">SI</option>
                             <option value="NO">NO</option>
@@ -901,8 +901,8 @@ function generateAntecedentesSocialesSection() {
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="padeceEnfermedad" class="required">¿Padece alguna enfermedad?:</label>
-                        <select id="padeceEnfermedad" name="padeceEnfermedad" required>
+                        <label for="padeceEnfermedad">¿Padece alguna enfermedad?:</label>
+                        <select id="padeceEnfermedad" name="padeceEnfermedad">
                             <option value="">Seleccione</option>
                             <option value="SI">SI</option>
                             <option value="NO">NO</option>
@@ -917,8 +917,8 @@ function generateAntecedentesSocialesSection() {
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="tomaMedicamento" class="required">Toma algún medicamento:</label>
-                        <select id="tomaMedicamento" name="tomaMedicamento" required>
+                        <label for="tomaMedicamento">Toma algún medicamento:</label>
+                        <select id="tomaMedicamento" name="tomaMedicamento">
                             <option value="">Seleccione</option>
                             <option value="SI">SI</option>
                             <option value="NO">NO</option>
@@ -933,8 +933,8 @@ function generateAntecedentesSocialesSection() {
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="esAlergico" class="required">Es alérgico/a:</label>
-                        <select id="esAlergico" name="esAlergico" required>
+                        <label for="esAlergico">Es alérgico/a:</label>
+                        <select id="esAlergico" name="esAlergico">
                             <option value="">Seleccione</option>
                             <option value="SI">SI</option>
                             <option value="NO">NO</option>
@@ -949,8 +949,8 @@ function generateAntecedentesSocialesSection() {
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="medicamentoContraindicado" class="required">¿Tiene algún medicamento contraindicado?:</label>
-                        <select id="medicamentoContraindicado" name="medicamentoContraindicado" required>
+                        <label for="medicamentoContraindicado">¿Tiene algún medicamento contraindicado?:</label>
+                        <select id="medicamentoContraindicado" name="medicamentoContraindicado">
                             <option value="">Seleccione</option>
                             <option value="SI">SI</option>
                             <option value="NO">NO</option>
@@ -965,8 +965,8 @@ function generateAntecedentesSocialesSection() {
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="problemaSaludEF" class="required">Problemas de Salud Significativo para no realizar Asignatura de Educación Física:</label>
-                        <select id="problemaSaludEF" name="problemaSaludEF" required>
+                        <label for="problemaSaludEF">Problemas de Salud Significativo para no realizar Asignatura de Educación Física:</label>
+                        <select id="problemaSaludEF" name="problemaSaludEF">
                             <option value="">Seleccione</option>
                             <option value="SI">SI</option>
                             <option value="NO">NO</option>
@@ -981,18 +981,18 @@ function generateAntecedentesSocialesSection() {
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="peso" class="required">Peso(kg):</label>
-                        <input type="number" id="peso" name="peso" min="0" step="0.1" required>
+                        <label for="peso">Peso(kg):</label>
+                        <input type="number" id="peso" name="peso" min="0" step="0.1">
                     </div>
                     
                     <div class="form-group">
-                        <label for="talla" class="required">Talla(cm):</label>
-                        <input type="number" id="talla" name="talla" min="0" required>
+                        <label for="talla">Talla(cm):</label>
+                        <input type="number" id="talla" name="talla" min="0">
                     </div>
                     
                     <div class="form-group">
-                        <label for="grupoSanguineo" class="required">Grupo Sanguíneo:</label>
-                        <input type="text" id="grupoSanguineo" name="grupoSanguineo" required>
+                        <label for="grupoSanguineo">Grupo Sanguíneo:</label>
+                        <input type="text" id="grupoSanguineo" name="grupoSanguineo">
                     </div>
                 </div>
             </div>
