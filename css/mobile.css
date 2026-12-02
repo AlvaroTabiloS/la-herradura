@@ -1,0 +1,211 @@
+/* css/mobile.css - Ajustes de visualización para móvil y tablet
+   Cargar DESPUÉS de styles.css y form.css */
+
+/* ---------- Correcciones generales (todos los tamaños) ---------- */
+html { -webkit-text-size-adjust: 100%; }
+
+/* styles.css aplica width:100% a TODOS los input; eso deforma radios y checkboxes */
+input[type="radio"],
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+.checkbox-item,
+.radio-item { gap: 10px; }
+
+.checkbox-item label,
+.radio-item label {
+    margin-bottom: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Declaraciones largas: el check queda arriba, alineado con la primera línea */
+.checkbox-item { align-items: flex-start; }
+.checkbox-item input[type="checkbox"] { margin-top: 3px; }
+
+select,
+input[type="date"] {
+    background-color: #fff;
+    min-height: 46px;
+}
+
+/* ---------- Tablet y móvil ---------- */
+@media (max-width: 768px) {
+
+    .container {
+        padding: 10px;
+        padding-left: max(10px, env(safe-area-inset-left));
+        padding-right: max(10px, env(safe-area-inset-right));
+    }
+
+    /* Encabezado */
+    header {
+        padding: 18px 14px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+        line-height: 1.25;
+        margin-bottom: 8px;
+    }
+
+    .description {
+        font-size: 0.95rem;
+        line-height: 1.45;
+        margin-bottom: 8px;
+    }
+
+    .description.btn-danger {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 6px;
+        text-align: left;
+        transform: none;
+        box-shadow: none;
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+
+    /* Mensajes de error/éxito siempre visibles al validar */
+    .alert {
+        position: sticky;
+        top: 8px;
+        z-index: 30;
+        font-size: 0.95rem;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Pestañas: una sola fila con scroll horizontal (en vez de 4 filas apiladas) */
+    .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #f5f7fa;
+        margin-left: -10px;
+        margin-right: -10px;
+        padding: 0 10px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+        flex: 0 0 auto;
+        min-width: 0;
+        padding: 12px 14px;
+        font-size: 0.9rem;
+        scroll-snap-align: center;
+    }
+
+    /* Secciones */
+    .form-section {
+        padding: 16px 14px;
+        margin-bottom: 18px;
+        border-radius: 8px;
+    }
+
+    .form-section h3 {
+        display: flex;
+        align-items: center;
+        font-size: 1.05rem;
+        line-height: 1.3;
+        margin-bottom: 16px;
+    }
+
+    .section-counter {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        font-size: 0.9rem;
+    }
+
+    /* Filas: una columna, cada campo ocupa todo el ancho */
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 0;
+    }
+
+    .form-row .form-group {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 16px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+        font-size: 0.95rem;
+        line-height: 1.35;
+    }
+
+    /* 16px evita el zoom automático de iOS al enfocar un campo */
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+        min-height: 46px;
+        padding: 11px 12px;
+    }
+
+    textarea { min-height: 90px; }
+
+    /* Radios y checks como "botones" fáciles de tocar */
+    .radio-group,
+    .checkbox-group {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .radio-group .radio-item,
+    .checkbox-group .checkbox-item {
+        padding: 10px 12px;
+        border: 1px solid #e1e5e8;
+        border-radius: 8px;
+        background: #fafbfc;
+        align-items: center;
+    }
+
+    /* Botones de navegación: "Siguiente/Enviar" arriba, "Anterior" abajo */
+    .actions,
+    .tab-content .actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .actions .btn,
+    .navigation-buttons .btn {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 16px;
+        font-size: 1rem;
+    }
+
+    .navigation-buttons {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .btn:hover { transform: none; }
+}
+
+/* ---------- Móviles pequeños ---------- */
+@media (max-width: 400px) {
+    h1 { font-size: 1.2rem; }
+    .description { font-size: 0.9rem; }
+    .tab { padding: 11px 11px; font-size: 0.85rem; }
+    .form-section { padding: 14px 12px; }
+}

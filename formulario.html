@@ -6,6 +6,7 @@
     <title>Formulario de Matrícula 2027 - Colegio La Herradura</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/mobile.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <!-- En formulario.html y administracion.html, agregar: -->
 <script src="js/utils.js"></script>
@@ -441,7 +442,7 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="alumnoCategoria" ">Alumno/a:</label>
+                            <label for="alumnoCategoria">Alumno/a:</label>
                             <div class="radio-group">
                                 <div class="radio-item">
                                     <input type="radio" id="prioritario" name="alumnoCategoria" value="Prioritario" >
@@ -912,26 +913,26 @@
 
     <!-- Scripts -->
     <script src="js/csv-exporter.js"></script>
-    <script src="js/pdf-generator.js"></script>
     <script src="js/google-sheets.js"></script>
     <script src="js/form.js"></script>
     
     <script>
-        // Mostrar configuración si es admin
         document.addEventListener('DOMContentLoaded', function() {
+            // Configuración de Google Sheets (solo admin). Los elementos están comentados
+            // en el HTML, por eso se verifica que existan antes de usarlos.
             const isAdmin = localStorage.getItem('adminLoggedIn') === 'true';
-            if (isAdmin) {
-                document.getElementById('gsheets-config').classList.remove('hidden');
-                
-                // Cargar URL guardada
+            const gsConfig = document.getElementById('gsheets-config');
+            const gsUrl = document.getElementById('gsheets-url');
+            const gsSave = document.getElementById('save-gsheets-config');
+
+            if (isAdmin && gsConfig && gsUrl && gsSave) {
+                gsConfig.classList.remove('hidden');
+
                 const savedUrl = localStorage.getItem('googleSheetsScriptUrl');
-                if (savedUrl) {
-                    document.getElementById('gsheets-url').value = savedUrl;
-                }
-                
-                // Guardar configuración
-                document.getElementById('save-gsheets-config').addEventListener('click', function() {
-                    const url = document.getElementById('gsheets-url').value;
+                if (savedUrl) gsUrl.value = savedUrl;
+
+                gsSave.addEventListener('click', function() {
+                    const url = gsUrl.value;
                     if (url && url.includes('script.google.com')) {
                         localStorage.setItem('googleSheetsScriptUrl', url);
                         window.googleSheets.configure(url);
@@ -941,6 +942,16 @@
                     }
                 });
             }
+
+            // Móvil: mantener visible la pestaña activa en la barra de pestañas
+            document.addEventListener('click', function() {
+                setTimeout(function() {
+                    const activa = document.querySelector('.tab.active');
+                    if (activa && activa.scrollIntoView) {
+                        activa.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+                    }
+                }, 50);
+            });
         });
     </script>
 </body>
