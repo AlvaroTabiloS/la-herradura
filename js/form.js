@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setupEventListeners();
     loadFormSections();
     setupTabsNavigation();
+    setupUppercaseInputs();
 });
 
 // Agregar esta función en form.js, después de las demás funciones
@@ -43,6 +44,7 @@ function setupGoogleSheetsIntegration() {
             for (let [key, value] of formData.entries()) {
                 matriculaData[key] = value;
             }
+            convertirDatosAMayusculas(matriculaData);
             
             // Agregar checkboxes de salud
             matriculaData.problemaVisual = document.getElementById('problemaVisual')?.checked ? 'SI' : 'NO';
@@ -93,6 +95,33 @@ function initializeForm() {
         loadMatriculaForEdit(editId);
         localStorage.removeItem('editMatriculaId');
     }
+}
+
+// Convertir a MAYÚSCULAS lo que se escribe (excepto correos)
+function setupUppercaseInputs() {
+    document.addEventListener('input', function (e) {
+        const campo = e.target;
+        if (!campo.closest || !campo.closest('#matricula-form')) return;
+
+        const esTexto = campo.tagName === 'TEXTAREA' ||
+                        (campo.tagName === 'INPUT' && (campo.type === 'text' || campo.type === 'tel'));
+        if (!esTexto) return;
+
+        const inicio = campo.selectionStart;
+        const fin = campo.selectionEnd;
+        campo.value = campo.value.toUpperCase();
+        campo.setSelectionRange(inicio, fin); // mantiene la posición del cursor
+    });
+}
+
+// Convertir a MAYÚSCULAS todos los datos de texto antes de enviarlos (excepto correos)
+function convertirDatosAMayusculas(datos) {
+    for (const clave in datos) {
+        if (typeof datos[clave] === 'string' && !clave.toLowerCase().includes('email')) {
+            datos[clave] = datos[clave].toUpperCase();
+        }
+    }
+    return datos;
 }
 
 // Función para cargar datos para edición
@@ -1225,6 +1254,7 @@ function generateAntecedentesSocialesSection() {
     for (let [key, value] of formData.entries()) {
         matriculaData[key] = value;
     }
+    convertirDatosAMayusculas(matriculaData);
     
     // Agregar datos adicionales
     matriculaData.id = Date.now();
