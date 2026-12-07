@@ -126,6 +126,18 @@ class GoogleSheetsIntegration {
     // Mapear datos del formulario a las columnas de Google Sheets
     mapFormDataToSheet(formData) {
         const rowData = [];
+
+        // Normalizar valores sensibles a mayúsculas/minúsculas o checkboxes
+        const situacionLaboral = String(formData.situacionLaboralTitular || '').trim().toUpperCase();
+        const lugarTrabajo = String(formData.lugarTrabajoTitular || '').trim().toUpperCase();
+        const decl1 = String(formData.declaracion1 || '').trim().toUpperCase();
+        const decl2 = String(formData.declaracion2 || '').trim().toUpperCase();
+        const decl3 = String(formData.declaracion3 || '').trim().toUpperCase();
+
+        const isChecked = (val) => {
+            const v = String(val || '').trim().toUpperCase();
+            return v === 'SI' || v === 'SÍ' || v === 'TRUE' || v === '1' || v === 'ON';
+        };
         
         // 1. Marca temporal
         rowData.push(new Date().toLocaleString('es-CL'));
@@ -323,16 +335,16 @@ class GoogleSheetsIntegration {
         rowData.push(formData.nivelEducacionalTitular || '');
         
         // 66. Situación laboral Sin trabajo
-        rowData.push(formData.situacionLaboralTitular === 'Sin trabajo' ? 'X' : '');
+        rowData.push(situacionLaboral === 'SIN TRABAJO' ? 'X' : '');
         
         // 67. Situación laboral Con trabajo
-        rowData.push(formData.situacionLaboralTitular === 'Con trabajo' ? 'X' : '');
+        rowData.push(situacionLaboral === 'CON TRABAJO' ? 'X' : '');
         
         // 68. Trabaja en hogar
-        rowData.push(formData.lugarTrabajoTitular === 'En el hogar' ? 'X' : '');
+        rowData.push((situacionLaboral === 'CON TRABAJO' && lugarTrabajo === 'EN EL HOGAR') ? 'X' : '');
         
         // 69. Trabaja fuera hogar
-        rowData.push(formData.lugarTrabajoTitular === 'Fuera del hogar' ? 'X' : '');
+        rowData.push((situacionLaboral === 'CON TRABAJO' && lugarTrabajo === 'FUERA DEL HOGAR') ? 'X' : '');
         
         // 70. Nombre Apoderado Suplente
         rowData.push(formData.nombreApoderadoSuplente || '');
@@ -416,13 +428,13 @@ class GoogleSheetsIntegration {
         rowData.push(formData.parentescoRetiro2 || '');
         
         // 97. Declaración 1 (Aceptado)
-        rowData.push(formData.declaracion1 === 'Acepto' ? 'Aceptado' : '');
+        rowData.push(decl1 === 'ACEPTO' ? 'Aceptado' : '');
         
         // 98. Declaración 2 (Aceptado)
-        rowData.push(formData.declaracion2 === 'Acepto' ? 'Aceptado' : '');
+        rowData.push(decl2 === 'ACEPTO' ? 'Aceptado' : '');
         
         // 99. Declaración 3 (Aceptado)
-        rowData.push(formData.declaracion3 === 'Acepto' ? 'Aceptado' : '');
+        rowData.push(decl3 === 'ACEPTO' ? 'Aceptado' : '');
         
         // 100. Nombre apoderado firma
         rowData.push(formData.nombreApoderadoFirma || '');
@@ -431,16 +443,16 @@ class GoogleSheetsIntegration {
         rowData.push(formData.rutPasaporteFirma || '');
         
         // 102. Problema Visual
-        rowData.push(formData.problemaVisual === 'SI' ? 'Sí' : 'No');
+        rowData.push(isChecked(formData.problemaVisual) ? 'Sí' : 'No');
         
         // 103. Problema Auditivo
-        rowData.push(formData.problemaAuditivo === 'SI' ? 'Sí' : 'No');
+        rowData.push(isChecked(formData.problemaAuditivo) ? 'Sí' : 'No');
         
         // 104. Problema Cardiaco
-        rowData.push(formData.problemaCardiaco === 'SI' ? 'Sí' : 'No');
+        rowData.push(isChecked(formData.problemaCardiaco) ? 'Sí' : 'No');
         
         // 105. Problema Columna
-        rowData.push(formData.problemaColumna === 'SI' ? 'Sí' : 'No');
+        rowData.push(isChecked(formData.problemaColumna) ? 'Sí' : 'No');
         
         // 106. Peso
         rowData.push(formData.peso || '');
@@ -496,15 +508,11 @@ class GoogleSheetsIntegration {
 
     // Método alternativo usando Google Forms
     async sendViaGoogleForm(formData) {
-        // Esta es una alternativa usando un Google Form
-        // Necesitas crear un Google Form con las mismas preguntas
         const formUrl = 'https://docs.google.com/forms/d/e/.../formResponse'; // Tu URL de Google Form
         
         const formDataToSend = new FormData();
         const rowData = this.mapFormDataToSheet(formData);
         
-        // Mapear cada campo a su entrada correspondiente en el Google Form
-        // Necesitas obtener los nombres de los campos (entry.xxxxx) de tu Google Form
         rowData.forEach((value, index) => {
             const fieldName = `entry.${index + 1}`; // Ajusta según tus campos
             formDataToSend.append(fieldName, value);
@@ -559,6 +567,16 @@ window.sendFormToGoogleSheets = async function() {
     
     for (let [key, value] of formDataObj.entries()) {
         data[key] = value;
+    }
+
+    if (typeof convertirDatosAMayusculas === 'function') {
+        convertirDatosAMayusculas(data);
+    }
+    if (typeof normalizarDatosLaborales === 'function') {
+        normalizarDatosLaborales(data);
+    }
+    if (typeof normalizarAceptacionTerminos === 'function') {
+        normalizarAceptacionTerminos(data);
     }
     
     // Agregar checkboxes de salud

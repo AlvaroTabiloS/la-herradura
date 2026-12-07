@@ -1,7 +1,5 @@
 // js/form.js - ARCHIVO COMPLETO DEL FORMULARIO DE MATRÍCULA
 
-
-
 // Variable para controlar las pestañas
 let currentTab = 'datos-alumno';
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz9shXnV50b0-6usTSX4aHEenUHkf7tKVzPadHrfiaVZPj8iB3-B2O3REkG1FtqGl3j4g/exec';
@@ -14,16 +12,216 @@ document.addEventListener('DOMContentLoaded', function() {
     loadFormSections();
     setupTabsNavigation();
     setupUppercaseInputs();
+    setupTestAutofillButton();
 });
 
-// Agregar esta función en form.js, después de las demás funciones
+// Configurar botón de autocompletado para pruebas
+function setupTestAutofillButton() {
+    let testBtn = document.getElementById('autofill-test-btn');
+
+    // Si no existe en el HTML, crearlo automáticamente junto a .actions
+    if (!testBtn) {
+        const actionsDiv = document.querySelector('.actions');
+        if (actionsDiv) {
+            testBtn = document.createElement('button');
+            testBtn.type = 'button';
+            testBtn.id = 'autofill-test-btn';
+            testBtn.className = 'btn btn-secondary';
+            testBtn.textContent = '🧪 Autocompletar Prueba';
+            testBtn.style.marginLeft = '8px';
+            actionsDiv.appendChild(testBtn);
+        }
+    }
+
+    if (testBtn) {
+        testBtn.addEventListener('click', fillFormWithTestData);
+    }
+}
+
+// Rellenar formulario con datos de prueba válidos
+function fillFormWithTestData() {
+    const form = document.getElementById('matricula-form');
+    if (!form) return;
+
+    const setVal = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.value = value;
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    };
+
+    const setRadio = (name, value) => {
+        const radio = document.querySelector(`input[name="${name}"][value="${value}"]`);
+        if (radio) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    };
+
+    const setCheck = (id, checked) => {
+        const cb = document.getElementById(id);
+        if (cb) {
+            cb.checked = checked;
+            cb.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    };
+
+    // Sección 1: Datos del Alumno
+    setVal('emailUsuario', 'apoderado.prueba@correo.cl');
+    const cursoSelect = document.getElementById('cursoEstudiante');
+    if (cursoSelect && cursoSelect.options.length > 1) {
+        cursoSelect.selectedIndex = 1;
+        cursoSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    setVal('apellidoPaterno', 'ROJAS');
+    setVal('apellidoMaterno', 'MUÑOZ');
+    setVal('nombres', 'MATÍAS ANDRÉS');
+    setVal('cedulaIdentidad', '21456789-K');
+    setVal('nacionalidad', 'CHILENA');
+    setVal('fechaNacimiento', '2015-04-12');
+    setVal('pasaporteDNI', '');
+    setVal('lugarNacimiento', 'COQUIMBO');
+    setVal('edad', '11');
+    setVal('domicilio', 'AV. COSTANERA 1234');
+    setVal('sector', 'PEÑUELAS');
+    setVal('prevision', 'Fonasa B');
+    setVal('etnia', '');
+    setVal('celularEmergencia', '+56991234567');
+    setVal('cultoReligioso', '');
+
+    // Sección 2: Familiares
+    setVal('nombrePadre', 'CARLOS ALBERTO ROJAS SOTO');
+    setVal('rutPasaportePadre', '14222333-4');
+    setVal('nacionalidadPadre', 'CHILENA');
+    setVal('fechaNacimientoPadre', '1984-08-20');
+    setVal('edadPadre', '42');
+    setVal('nivelEducacionalPadre', 'MEDIA COMPLETA');
+    setVal('emailPadre', 'carlos.rojas@correo.cl');
+    setVal('domicilioPadre', 'AV. COSTANERA 1234');
+    setVal('sectorPadre', 'PEÑUELAS');
+    setVal('celularPadre', '+56991112233');
+    setVal('ocupacionPadre', 'TÉCNICO');
+
+    setVal('nombreMadre', 'PAOLA ANDREA MUÑOZ VERA');
+    setVal('rutPasaporteMadre', '15333444-5');
+    setVal('nacionalidadMadre', 'CHILENA');
+    setVal('fechaNacimientoMadre', '1986-03-15');
+    setVal('edadMadre', '40');
+    setVal('nivelEducacionalMadre', 'SUPERIOR COMPLETA');
+    setVal('emailMadre', 'paola.munoz@correo.cl');
+    setVal('domicilioMadre', 'AV. COSTANERA 1234');
+    setVal('sectorMadre', 'PEÑUELAS');
+    setVal('celularMadre', '+56994445566');
+    setVal('ocupacionMadre', 'ADMINISTRATIVA');
+
+    setVal('personasConQuienVive', 'PADRE Y MADRE');
+
+    // Sección 3: Sociales
+    setRadio('tipoVivienda', 'material sólido');
+    setVal('pertenenciaVivienda', 'propia');
+    setVal('aguaPotable', 'SI');
+    setVal('tipoBano', 'alcantarillado');
+    setVal('numeroBanos', '2');
+    setVal('numeroHabitaciones', '4');
+    setVal('numeroPersonasVivienda', '4');
+    setVal('registroSocialHogares', 'SI');
+    setVal('numeroPersonasTrabajan', '2');
+    setRadio('alumnoCategoria', 'Preferente');
+    setVal('hermanosEnColegio', 'NO');
+    setVal('medioTransporte', 'propia');
+    setVal('tiempoTraslado', '20 MINUTOS');
+    setVal('adultoApoyo', 'SI');
+    setVal('lugarEstudio', 'SI');
+    setVal('calificacionLugarEstudio', '6.5');
+    setVal('perteneceProgramaSocial', 'NO');
+
+    // Sección 4: Apoderados
+    setVal('nombreApoderadoTitular', 'PAOLA ANDREA MUÑOZ VERA');
+    setVal('celularTitular', '+56994445566');
+    setVal('rutPasaporteTitular', '15333444-5');
+    setVal('emailTitular', 'paola.munoz@correo.cl');
+    setVal('nivelEducacionalTitular', 'SUPERIOR COMPLETA');
+    setRadio('situacionLaboralTitular', 'Con trabajo');
+    setRadio('lugarTrabajoTitular', 'Fuera del hogar');
+
+    // Sección 5: Académicos
+    setVal('colegioProcedencia', 'ESCUELA BÁSICA PRUEBA');
+    setVal('haRepetido', 'NO');
+    setVal('pertenecePIE', 'NO');
+
+    // Sección 6: Salud y Retiro
+    setCheck('problemaVisual', false);
+    setCheck('problemaAuditivo', false);
+    setCheck('problemaCardiaco', false);
+    setCheck('problemaColumna', false);
+    setVal('padeceEnfermedad', 'NO');
+    setVal('tomaMedicamento', 'NO');
+    setVal('esAlergico', 'NO');
+    setVal('medicamentoContraindicado', 'NO');
+    setVal('problemaSaludEF', 'NO');
+    setVal('peso', '42.5');
+    setVal('talla', '148');
+    setVal('grupoSanguineo', 'O+');
+
+    setVal('nombreRetiro1', 'CARLOS ALBERTO ROJAS SOTO');
+    setVal('rutPasaporteRetiro1', '14222333-4');
+    setVal('celularRetiro1', '+56991112233');
+    setVal('parentescoRetiro1', 'PADRE');
+
+    // Sección 7: Verificación
+    setCheck('declaracion1', true);
+    setCheck('declaracion2', true);
+    setCheck('declaracion3', true);
+    setVal('nombreApoderadoFirma', 'PAOLA ANDREA MUÑOZ VERA');
+    setVal('rutPasaporteFirma', '15333444-5');
+
+    showFormAlert('🧪 Formulario rellenado con datos de prueba', 'success');
+}
+
+// Normalizar y desglosar situación laboral y lugar de trabajo
+function normalizarDatosLaborales(matriculaData) {
+    const situacion = (matriculaData.situacionLaboralTitular || '').toUpperCase();
+    const esConTrabajo = situacion === 'CON TRABAJO';
+    const esSinTrabajo = situacion === 'SIN TRABAJO';
+
+    if (!esConTrabajo) {
+        matriculaData.lugarTrabajoTitular = '';
+    }
+
+    const lugar = (matriculaData.lugarTrabajoTitular || '').toUpperCase();
+
+    matriculaData.situacionLaboralSinTrabajo = esSinTrabajo ? 'SI' : '';
+    matriculaData.situacionLaboralConTrabajo = esConTrabajo ? 'SI' : '';
+    matriculaData.lugarTrabajoHogar = (esConTrabajo && lugar === 'EN EL HOGAR') ? 'SI' : '';
+    matriculaData.lugarTrabajoFueraHogar = (esConTrabajo && lugar === 'FUERA DEL HOGAR') ? 'SI' : '';
+}
+
+// Normalizar checkboxes de aceptación de términos/declaraciones
+function normalizarAceptacionTerminos(matriculaData) {
+    ['declaracion1', 'declaracion2', 'declaracion3'].forEach((id) => {
+        const cb = document.getElementById(id);
+        const aceptado = Boolean(cb && cb.checked);
+        matriculaData[id] = aceptado ? 'ACEPTO' : '';
+        matriculaData[`${id}Aceptado`] = aceptado ? 'SI' : 'NO';
+    });
+}
+
+// Normalizar checkboxes de salud
+function normalizarCheckboxesSalud(matriculaData) {
+    matriculaData.problemaVisual = document.getElementById('problemaVisual')?.checked ? 'SI' : 'NO';
+    matriculaData.problemaAuditivo = document.getElementById('problemaAuditivo')?.checked ? 'SI' : 'NO';
+    matriculaData.problemaCardiaco = document.getElementById('problemaCardiaco')?.checked ? 'SI' : 'NO';
+    matriculaData.problemaColumna = document.getElementById('problemaColumna')?.checked ? 'SI' : 'NO';
+}
+
+// Configurar envío directo a Google Sheets
 function setupGoogleSheetsIntegration() {
     const sendBtn = document.getElementById('send-to-drive-btn');
 
     if (sendBtn) {
         sendBtn.addEventListener('click', async function() {
-
-            
             if (!validateCompleteForm()) {
                 showFormAlert('Complete todos los campos obligatorios antes de enviar', 'error');
                 return;
@@ -45,12 +243,9 @@ function setupGoogleSheetsIntegration() {
                 matriculaData[key] = value;
             }
             convertirDatosAMayusculas(matriculaData);
-            
-            // Agregar checkboxes de salud
-            matriculaData.problemaVisual = document.getElementById('problemaVisual')?.checked ? 'SI' : 'NO';
-            matriculaData.problemaAuditivo = document.getElementById('problemaAuditivo')?.checked ? 'SI' : 'NO';
-            matriculaData.problemaCardiaco = document.getElementById('problemaCardiaco')?.checked ? 'SI' : 'NO';
-            matriculaData.problemaColumna = document.getElementById('problemaColumna')?.checked ? 'SI' : 'NO';
+            normalizarDatosLaborales(matriculaData);
+            normalizarAceptacionTerminos(matriculaData);
+            normalizarCheckboxesSalud(matriculaData);
             
             // Mostrar loading
             const originalText = sendBtn.textContent;
@@ -60,7 +255,7 @@ function setupGoogleSheetsIntegration() {
             try {
                 const result = await window.googleSheets.sendToGoogleSheets(matriculaData);
                 
-                    if (result.success) {
+                if (result.success) {
                     showFormAlert('✅ Datos enviados correctamente a Google Sheets', 'success');
                     
                     // También guardar en localStorage
@@ -85,7 +280,6 @@ function setupGoogleSheetsIntegration() {
         });
     }
 }
-
 
 // Función para inicializar el formulario
 function initializeForm() {
@@ -149,7 +343,6 @@ function setupEventListeners() {
     if (clearBtn) clearBtn.addEventListener('click', clearForm);
     if (exportBtn) exportBtn.addEventListener('click', exportCurrentForm);
 
-        const sendToSheetsBtn = document.getElementById('send-to-drive-btn');
     // Enviar formulario
     const form = document.getElementById('matricula-form');
     if (form) {
@@ -161,7 +354,7 @@ function setupEventListeners() {
     
     // Configurar campos condicionales después de cargar las secciones
     setTimeout(setupConditionalFields, 500);
-        setupGoogleSheetsIntegration();
+    setupGoogleSheetsIntegration();
 }
 
 // Configurar navegación por pestañas
@@ -695,551 +888,549 @@ function generateAntecedentesSocialesSection() {
                     <select id="lugarEstudio" name="lugarEstudio" required>
                         <option value="">Seleccione</option>
                         <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="calificacionLugarEstudio">Si existe el lugar para realizar las labores escolares, ¿cómo lo calificaría con nota del 1.0 a 7.0?:</label>
-                    <input type="number" id="calificacionLugarEstudio" name="calificacionLugarEstudio" min="1.0" max="7.0" step="0.1">
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="perteneceProgramaSocial">Pertenece algún Programa Social (Junaeb, Chile Solidario, Organismo colaborador del Sename u otro):</label>
-                        <select id="perteneceProgramaSocial" name="perteneceProgramaSocial">
-                            <option value="">Seleccione</option>
-                            <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="cualProgramaSocial">Si respondió SI, ¿Cuál sería?</label>
-                        <input type="text" id="cualProgramaSocial" name="cualProgramaSocial">
-                    </div>
+                        <option value="NO">NO</option>
+                    </select>
                 </div>
             </div>
             
-            <div class="navigation-buttons">
-                <button type="button" class="btn prev-tab" data-prev="antecedentes-familiares">← Anterior</button>
-                <button type="button" class="btn next-tab" data-next="apoderados">Siguiente →</button>
-            </div>
-        `;
-    }
-    
-    // SECCIÓN 4: Apoderados
-    function generateApoderadosSection() {
-        return `
-            <div class="form-section">
-                <h3><span class="section-counter">4</span> Nombre del Apoderado/a Titular y Suplente</h3>
-                
-                <div class="form-group">
-                    <label for="nombreApoderadoTitular" class="required">Nombre Completo Apoderado/a Titular:</label>
-                    <input type="text" id="nombreApoderadoTitular" name="nombreApoderadoTitular" required>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="celularTitular" class="required">Celular:</label>
-                        <input type="tel" id="celularTitular" name="celularTitular" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="rutPasaporteTitular" class="required">Rut o Pasaporte:</label>
-                        <input type="text" id="rutPasaporteTitular" name="rutPasaporteTitular" required>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="emailTitular" class="required">E-Mail:</label>
-                    <input type="email" id="emailTitular" name="emailTitular" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="nivelEducacionalTitular" class="required">Indique el último nivel educacional cursado:</label>
-                    <input type="text" id="nivelEducacionalTitular" name="nivelEducacionalTitular" required>
-                </div>
-                
-                <div class="form-group">
-                    <label class="required">¿Cuál es su situación laboral actual?</label>
-                    <div class="radio-group">
-                        <div class="radio-item">
-                            <input type="radio" id="sinTrabajo" name="situacionLaboralTitular" value="Sin trabajo" required>
-                            <label for="sinTrabajo">Sin trabajo</label>
-                        </div>
-                        <div class="radio-item">
-                            <input type="radio" id="conTrabajo" name="situacionLaboralTitular" value="Con trabajo" required>
-                            <label for="conTrabajo">Con trabajo</label>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-group" id="lugarTrabajoGroup" style="display: none;">
-                    <label class="required">Si actualmente se encuentra trabajando, ¿dónde trabaja principalmente?</label>
-                    <div class="radio-group">
-                        <div class="radio-item">
-                            <input type="radio" id="trabajoHogar" name="lugarTrabajoTitular" value="En el hogar">
-                            <label for="trabajoHogar">En el hogar</label>
-                        </div>
-                        <div class="radio-item">
-                            <input type="radio" id="trabajoFuera" name="lugarTrabajoTitular" value="Fuera del hogar">
-                            <label for="trabajoFuera">Fuera del hogar</label>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="nombreApoderadoSuplente">Nombre Completo Apoderado/a Suplente:</label>
-                    <input type="text" id="nombreApoderadoSuplente" name="nombreApoderadoSuplente">
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="celularSuplente">Celular:</label>
-                        <input type="tel" id="celularSuplente" name="celularSuplente">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="rutPasaporteSuplente">Rut o Pasaporte:</label>
-                        <input type="text" id="rutPasaporteSuplente" name="rutPasaporteSuplente">
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="emailSuplente">E-Mail:</label>
-                    <input type="email" id="emailSuplente" name="emailSuplente">
-                </div>
+            <div class="form-group">
+                <label for="calificacionLugarEstudio">Si existe el lugar para realizar las labores escolares, ¿cómo lo calificaría con nota del 1.0 a 7.0?:</label>
+                <input type="number" id="calificacionLugarEstudio" name="calificacionLugarEstudio" min="1.0" max="7.0" step="0.1">
             </div>
             
-            <div class="navigation-buttons">
-                <button type="button" class="btn prev-tab" data-prev="antecedentes-sociales">← Anterior</button>
-                <button type="button" class="btn next-tab" data-next="academicos">Siguiente →</button>
-            </div>
-        `;
-    }
-    
-    // SECCIÓN 5: Antecedentes Académicos
-    function generateAcademicosSection() {
-        return `
-            <div class="form-section">
-                <h3><span class="section-counter">5</span> Antecedentes Académicos del Alumno/a</h3>
-                
+            <div class="form-row">
                 <div class="form-group">
-                    <label for="colegioProcedencia" class="required">Colegio de procedencia:</label>
-                    <input type="text" id="colegioProcedencia" name="colegioProcedencia" required>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="haRepetido" class="required">Ha repetido algún curso:</label>
-                        <select id="haRepetido" name="haRepetido" required>
-                            <option value="">Seleccione</option>
-                            <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="cursosRepetidos">Si respondió SI, ¿qué curso(s)?:</label>
-                        <input type="text" id="cursosRepetidos" name="cursosRepetidos">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="pertenecePIE" class="required">¿Pertenece a un Programa Integración Escolar PIE?:</label>
-                        <select id="pertenecePIE" name="pertenecePIE" required>
-                            <option value="">Seleccione</option>
-                            <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="diagnosticoPIE">Si respondió SI, ¿Cuál sería el diagnóstico?</label>
-                        <textarea id="diagnosticoPIE" name="diagnosticoPIE" rows="3"></textarea>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="navigation-buttons">
-                <button type="button" class="btn prev-tab" data-prev="apoderados">← Anterior</button>
-                <button type="button" class="btn next-tab" data-next="salud">Siguiente →</button>
-            </div>
-        `;
-    }
-    
-    // SECCIÓN 6: Antecedentes de Salud
-    function generateSaludSection() {
-        return `
-            <div class="form-section">
-                <h3><span class="section-counter">6</span> Antecedentes de Salud del Alumno/a</h3>
-                
-                <div class="form-group">
-                    <label>Problemas de salud:</label>
-                    <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="problemaVisual" name="problemaVisual" value="SI">
-                            <label for="problemaVisual">Visual</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="problemaAuditivo" name="problemaAuditivo" value="SI">
-                            <label for="problemaAuditivo">Auditivo</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="problemaCardiaco" name="problemaCardiaco" value="SI">
-                            <label for="problemaCardiaco">Cardiaco</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="problemaColumna" name="problemaColumna" value="SI">
-                            <label for="problemaColumna">Columna</label>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="padeceEnfermedad">¿Padece alguna enfermedad?:</label>
-                        <select id="padeceEnfermedad" name="padeceEnfermedad">
-                            <option value="">Seleccione</option>
-                            <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="cualEnfermedad">Si respondió SI, ¿cuál sería?:</label>
-                        <input type="text" id="cualEnfermedad" name="cualEnfermedad">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="tomaMedicamento">Toma algún medicamento:</label>
-                        <select id="tomaMedicamento" name="tomaMedicamento">
-                            <option value="">Seleccione</option>
-                            <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="cualMedicamento">Si respondió SI, ¿cuál sería?:</label>
-                        <input type="text" id="cualMedicamento" name="cualMedicamento">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="esAlergico">Es alérgico/a:</label>
-                        <select id="esAlergico" name="esAlergico">
-                            <option value="">Seleccione</option>
-                            <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="cualAlergia">Si respondió SI, ¿cuál sería?:</label>
-                        <input type="text" id="cualAlergia" name="cualAlergia">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="medicamentoContraindicado">¿Tiene algún medicamento contraindicado?:</label>
-                        <select id="medicamentoContraindicado" name="medicamentoContraindicado">
-                            <option value="">Seleccione</option>
-                            <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="cualMedicamentoContraindicado">Si respondió SI, ¿cuál sería?:</label>
-                        <input type="text" id="cualMedicamentoContraindicado" name="cualMedicamentoContraindicado">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="problemaSaludEF">Problemas de Salud Significativo para no realizar Asignatura de Educación Física:</label>
-                        <select id="problemaSaludEF" name="problemaSaludEF">
-                            <option value="">Seleccione</option>
-                            <option value="SI">SI</option>
-                            <option value="NO">NO</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="cualProblemaSaludEF">Si respondió SI, ¿cuál sería?:</label>
-                        <input type="text" id="cualProblemaSaludEF" name="cualProblemaSaludEF">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="peso">Peso(kg):</label>
-                        <input type="number" id="peso" name="peso" min="0" step="0.1">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="talla">Talla(cm):</label>
-                        <input type="number" id="talla" name="talla" min="0">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="grupoSanguineo">Grupo Sanguíneo:</label>
-                        <input type="text" id="grupoSanguineo" name="grupoSanguineo">
-                    </div>
-                </div>
-            </div>
-            
-            <div class="form-section">
-                <h3>Autorización para realizar retiro diario del alumno/a del colegio</h3>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nombreRetiro1">Nombre:</label>
-                        <input type="text" id="nombreRetiro1" name="nombreRetiro1">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="rutPasaporteRetiro1">Rut o pasaporte:</label>
-                        <input type="text" id="rutPasaporteRetiro1" name="rutPasaporteRetiro1">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="celularRetiro1">Celular:</label>
-                        <input type="tel" id="celularRetiro1" name="celularRetiro1">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="parentescoRetiro1">Parentesco:</label>
-                        <input type="text" id="parentescoRetiro1" name="parentescoRetiro1">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nombreRetiro2">Nombre:</label>
-                        <input type="text" id="nombreRetiro2" name="nombreRetiro2">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="rutPasaporteRetiro2">Rut o pasaporte:</label>
-                        <input type="text" id="rutPasaporteRetiro2" name="rutPasaporteRetiro2">
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="celularRetiro2">Celular:</label>
-                        <input type="tel" id="celularRetiro2" name="celularRetiro2">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="parentescoRetiro2">Parentesco:</label>
-                        <input type="text" id="parentescoRetiro2" name="parentescoRetiro2">
-                    </div>
-                </div>
-            </div>
-            
-            <div class="navigation-buttons">
-                <button type="button" class="btn prev-tab" data-prev="academicos">← Anterior</button>
-                <button type="button" class="btn next-tab" data-next="verificacion">Siguiente →</button>
-            </div>
-        `;
-    }
-    
-    // SECCIÓN 7: Verificación
-    function generateVerificacionSection() {
-        return `
-            <div class="form-section">
-                <h3><span class="section-counter">7</span> Verificación</h3>
-                
-                <div class="form-group">
-                    <div class="checkbox-item">
-                        <input type="checkbox" id="declaracion1" name="declaracion1" value="Acepto" required>
-                        <label for="declaracion1" class="required">Declaro conocer y aceptar el Proyecto Educativo, Reglamento Interno y Reglamento de Evaluación del Colegio La Herradura, así como, las responsabilidades que debo cumplir como Apoderado/a, especialmente en asistir al establecimiento educacional, cada vez que sea citado o a reuniones de curso.</label>
-                    </div>
+                    <label for="perteneceProgramaSocial">Pertenece algún Programa Social (Junaeb, Chile Solidario, Organismo colaborador del Sename u otro):</label>
+                    <select id="perteneceProgramaSocial" name="perteneceProgramaSocial">
+                        <option value="">Seleccione</option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
                 </div>
                 
                 <div class="form-group">
-                    <div class="checkbox-item">
-                        <input type="checkbox" id="declaracion2" name="declaracion2" value="Acepto" required>
-                        <label for="declaracion2" class="required">La información entregada es fidedigna, haciéndome responsable de cualquier omisión. Además, me comprometo a actualizar los datos de la Ficha Escolar, cuando sea necesario.</label>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <div class="checkbox-item">
-                        <input type="checkbox" id="declaracion3" name="declaracion3" value="Acepto" required>
-                        <label for="declaracion3" class="required">Autorizo al Colegio La Herradura a utilizar medios audiovisuales y fotográficos de mi pupilo/a en actividades de difusión del Colegio ante la comunidad.</label>
-                    </div>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nombreApoderadoFirma" class="required">Nombre apoderado que firmará:</label>
-                        <input type="text" id="nombreApoderadoFirma" name="nombreApoderadoFirma" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="rutPasaporteFirma" class="required">RUT o PASAPORTE del apoderado que firmará:</label>
-                        <input type="text" id="rutPasaporteFirma" name="rutPasaporteFirma" required>
-                    </div>
+                    <label for="cualProgramaSocial">Si respondió SI, ¿Cuál sería?</label>
+                    <input type="text" id="cualProgramaSocial" name="cualProgramaSocial">
                 </div>
             </div>
-            
-            <div class="navigation-buttons">
-                <button type="button" class="btn prev-tab" data-prev="salud">← Anterior</button>
-                <button type="submit" class="btn btn-success">Enviar Matrícula</button>
-            </div>
-        `;
-    }
-    
-    // ==============================================
-    // FUNCIONES DE UTILIDAD
-    // ==============================================
-    
-    // Configurar campos condicionales
-    function setupConditionalFields() {
-        // Campo de lugar de trabajo (se muestra solo si selecciona "Con trabajo")
-        const situacionLaboralRadios = document.querySelectorAll('input[name="situacionLaboralTitular"]');
-        const lugarTrabajoGroup = document.getElementById('lugarTrabajoGroup');
+        </div>
         
-        if (situacionLaboralRadios && lugarTrabajoGroup) {
-            situacionLaboralRadios.forEach(radio => {
-                radio.addEventListener('change', function() {
-                    if (this.value === 'Con trabajo') {
-                        lugarTrabajoGroup.style.display = 'block';
-                        // Hacer requeridos los radio buttons de lugar de trabajo
-                        document.querySelectorAll('input[name="lugarTrabajoTitular"]').forEach(r => {
-                            r.required = true;
-                        });
-                    } else {
-                        lugarTrabajoGroup.style.display = 'none';
-                        // Quitar requerido de los radio buttons de lugar de trabajo
-                        document.querySelectorAll('input[name="lugarTrabajoTitular"]').forEach(r => {
-                            r.required = false;
-                        });
-                    }
-                });
+        <div class="navigation-buttons">
+            <button type="button" class="btn prev-tab" data-prev="antecedentes-familiares">← Anterior</button>
+            <button type="button" class="btn next-tab" data-next="apoderados">Siguiente →</button>
+        </div>
+    `;
+}
+
+// SECCIÓN 4: Apoderados
+function generateApoderadosSection() {
+    return `
+        <div class="form-section">
+            <h3><span class="section-counter">4</span> Nombre del Apoderado/a Titular y Suplente</h3>
+            
+            <div class="form-group">
+                <label for="nombreApoderadoTitular" class="required">Nombre Completo Apoderado/a Titular:</label>
+                <input type="text" id="nombreApoderadoTitular" name="nombreApoderadoTitular" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="celularTitular" class="required">Celular:</label>
+                    <input type="tel" id="celularTitular" name="celularTitular" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rutPasaporteTitular" class="required">Rut o Pasaporte:</label>
+                    <input type="text" id="rutPasaporteTitular" name="rutPasaporteTitular" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="emailTitular" class="required">E-Mail:</label>
+                <input type="email" id="emailTitular" name="emailTitular" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="nivelEducacionalTitular" class="required">Indique el último nivel educacional cursado:</label>
+                <input type="text" id="nivelEducacionalTitular" name="nivelEducacionalTitular" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="required">¿Cuál es su situación laboral actual?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="sinTrabajo" name="situacionLaboralTitular" value="Sin trabajo" required>
+                        <label for="sinTrabajo">Sin trabajo</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="conTrabajo" name="situacionLaboralTitular" value="Con trabajo" required>
+                        <label for="conTrabajo">Con trabajo</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group" id="lugarTrabajoGroup" style="display: none;">
+                <label class="required">Si actualmente se encuentra trabajando, ¿dónde trabaja principalmente?</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="trabajoHogar" name="lugarTrabajoTitular" value="En el hogar">
+                        <label for="trabajoHogar">En el hogar</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="trabajoFuera" name="lugarTrabajoTitular" value="Fuera del hogar">
+                        <label for="trabajoFuera">Fuera del hogar</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="nombreApoderadoSuplente">Nombre Completo Apoderado/a Suplente:</label>
+                <input type="text" id="nombreApoderadoSuplente" name="nombreApoderadoSuplente">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="celularSuplente">Celular:</label>
+                    <input type="tel" id="celularSuplente" name="celularSuplente">
+                </div>
+                
+                <div class="form-group">
+                    <label for="rutPasaporteSuplente">Rut o Pasaporte:</label>
+                    <input type="text" id="rutPasaporteSuplente" name="rutPasaporteSuplente">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="emailSuplente">E-Mail:</label>
+                <input type="email" id="emailSuplente" name="emailSuplente">
+            </div>
+        </div>
+        
+        <div class="navigation-buttons">
+            <button type="button" class="btn prev-tab" data-prev="antecedentes-sociales">← Anterior</button>
+            <button type="button" class="btn next-tab" data-next="academicos">Siguiente →</button>
+        </div>
+    `;
+}
+
+// SECCIÓN 5: Antecedentes Académicos
+function generateAcademicosSection() {
+    return `
+        <div class="form-section">
+            <h3><span class="section-counter">5</span> Antecedentes Académicos del Alumno/a</h3>
+            
+            <div class="form-group">
+                <label for="colegioProcedencia" class="required">Colegio de procedencia:</label>
+                <input type="text" id="colegioProcedencia" name="colegioProcedencia" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="haRepetido" class="required">Ha repetido algún curso:</label>
+                    <select id="haRepetido" name="haRepetido" required>
+                        <option value="">Seleccione</option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cursosRepetidos">Si respondió SI, ¿qué curso(s)?:</label>
+                    <input type="text" id="cursosRepetidos" name="cursosRepetidos">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="pertenecePIE" class="required">¿Pertenece a un Programa Integración Escolar PIE?:</label>
+                    <select id="pertenecePIE" name="pertenecePIE" required>
+                        <option value="">Seleccione</option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="diagnosticoPIE">Si respondió SI, ¿Cuál sería el diagnóstico?</label>
+                    <textarea id="diagnosticoPIE" name="diagnosticoPIE" rows="3"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons">
+            <button type="button" class="btn prev-tab" data-prev="apoderados">← Anterior</button>
+            <button type="button" class="btn next-tab" data-next="salud">Siguiente →</button>
+        </div>
+    `;
+}
+
+// SECCIÓN 6: Antecedentes de Salud
+function generateSaludSection() {
+    return `
+        <div class="form-section">
+            <h3><span class="section-counter">6</span> Antecedentes de Salud del Alumno/a</h3>
+            
+            <div class="form-group">
+                <label>Problemas de salud:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="problemaVisual" name="problemaVisual" value="SI">
+                        <label for="problemaVisual">Visual</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="problemaAuditivo" name="problemaAuditivo" value="SI">
+                        <label for="problemaAuditivo">Auditivo</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="problemaCardiaco" name="problemaCardiaco" value="SI">
+                        <label for="problemaCardiaco">Cardiaco</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="problemaColumna" name="problemaColumna" value="SI">
+                        <label for="problemaColumna">Columna</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="padeceEnfermedad">¿Padece alguna enfermedad?:</label>
+                    <select id="padeceEnfermedad" name="padeceEnfermedad">
+                        <option value="">Seleccione</option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cualEnfermedad">Si respondió SI, ¿cuál sería?:</label>
+                    <input type="text" id="cualEnfermedad" name="cualEnfermedad">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tomaMedicamento">Toma algún medicamento:</label>
+                    <select id="tomaMedicamento" name="tomaMedicamento">
+                        <option value="">Seleccione</option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cualMedicamento">Si respondió SI, ¿cuál sería?:</label>
+                    <input type="text" id="cualMedicamento" name="cualMedicamento">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="esAlergico">Es alérgico/a:</label>
+                    <select id="esAlergico" name="esAlergico">
+                        <option value="">Seleccione</option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cualAlergia">Si respondió SI, ¿cuál sería?:</label>
+                    <input type="text" id="cualAlergia" name="cualAlergia">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="medicamentoContraindicado">¿Tiene algún medicamento contraindicado?:</label>
+                    <select id="medicamentoContraindicado" name="medicamentoContraindicado">
+                        <option value="">Seleccione</option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cualMedicamentoContraindicado">Si respondió SI, ¿cuál sería?:</label>
+                    <input type="text" id="cualMedicamentoContraindicado" name="cualMedicamentoContraindicado">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="problemaSaludEF">Problemas de Salud Significativo para no realizar Asignatura de Educación Física:</label>
+                    <select id="problemaSaludEF" name="problemaSaludEF">
+                        <option value="">Seleccione</option>
+                        <option value="SI">SI</option>
+                        <option value="NO">NO</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cualProblemaSaludEF">Si respondió SI, ¿cuál sería?:</label>
+                    <input type="text" id="cualProblemaSaludEF" name="cualProblemaSaludEF">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="peso">Peso(kg):</label>
+                    <input type="number" id="peso" name="peso" min="0" step="0.1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="talla">Talla(cm):</label>
+                    <input type="number" id="talla" name="talla" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="grupoSanguineo">Grupo Sanguíneo:</label>
+                    <input type="text" id="grupoSanguineo" name="grupoSanguineo">
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>Autorización para realizar retiro diario del alumno/a del colegio</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombreRetiro1">Nombre:</label>
+                    <input type="text" id="nombreRetiro1" name="nombreRetiro1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="rutPasaporteRetiro1">Rut o pasaporte:</label>
+                    <input type="text" id="rutPasaporteRetiro1" name="rutPasaporteRetiro1">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="celularRetiro1">Celular:</label>
+                    <input type="tel" id="celularRetiro1" name="celularRetiro1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="parentescoRetiro1">Parentesco:</label>
+                    <input type="text" id="parentescoRetiro1" name="parentescoRetiro1">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombreRetiro2">Nombre:</label>
+                    <input type="text" id="nombreRetiro2" name="nombreRetiro2">
+                </div>
+                
+                <div class="form-group">
+                    <label for="rutPasaporteRetiro2">Rut o pasaporte:</label>
+                    <input type="text" id="rutPasaporteRetiro2" name="rutPasaporteRetiro2">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="celularRetiro2">Celular:</label>
+                    <input type="tel" id="celularRetiro2" name="celularRetiro2">
+                </div>
+                
+                <div class="form-group">
+                    <label for="parentescoRetiro2">Parentesco:</label>
+                    <input type="text" id="parentescoRetiro2" name="parentescoRetiro2">
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons">
+            <button type="button" class="btn prev-tab" data-prev="academicos">← Anterior</button>
+            <button type="button" class="btn next-tab" data-next="verificacion">Siguiente →</button>
+        </div>
+    `;
+}
+
+// SECCIÓN 7: Verificación
+function generateVerificacionSection() {
+    return `
+        <div class="form-section">
+            <h3><span class="section-counter">7</span> Verificación</h3>
+            
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="declaracion1" name="declaracion1" value="Acepto" required>
+                    <label for="declaracion1" class="required">Declaro conocer y aceptar el Proyecto Educativo, Reglamento Interno y Reglamento de Evaluación del Colegio La Herradura, así como, las responsabilidades que debo cumplir como Apoderado/a, especialmente en asistir al establecimiento educacional, cada vez que sea citado o a reuniones de curso.</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="declaracion2" name="declaracion2" value="Acepto" required>
+                    <label for="declaracion2" class="required">La información entregada es fidedigna, haciéndome responsable de cualquier omisión. Además, me comprometo a actualizar los datos de la Ficha Escolar, cuando sea necesario.</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="declaracion3" name="declaracion3" value="Acepto" required>
+                    <label for="declaracion3" class="required">Autorizo al Colegio La Herradura a utilizar medios audiovisuales y fotográficos de mi pupilo/a en actividades de difusión del Colegio ante la comunidad.</label>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombreApoderadoFirma" class="required">Nombre apoderado que firmará:</label>
+                    <input type="text" id="nombreApoderadoFirma" name="nombreApoderadoFirma" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rutPasaporteFirma" class="required">RUT o PASAPORTE del apoderado que firmará:</label>
+                    <input type="text" id="rutPasaporteFirma" name="rutPasaporteFirma" required>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons">
+            <button type="button" class="btn prev-tab" data-prev="salud">← Anterior</button>
+            <button type="submit" class="btn btn-success">Enviar Matrícula</button>
+        </div>
+    `;
+}
+
+// ==============================================
+// FUNCIONES DE UTILIDAD
+// ==============================================
+
+// Configurar campos condicionales
+function setupConditionalFields() {
+    // Campo de lugar de trabajo (se muestra solo si selecciona "Con trabajo")
+    const situacionLaboralRadios = document.querySelectorAll('input[name="situacionLaboralTitular"]');
+    const lugarTrabajoGroup = document.getElementById('lugarTrabajoGroup');
+    
+    if (situacionLaboralRadios && lugarTrabajoGroup) {
+        situacionLaboralRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'Con trabajo') {
+                    lugarTrabajoGroup.style.display = 'block';
+                    // Hacer requeridos los radio buttons de lugar de trabajo
+                    document.querySelectorAll('input[name="lugarTrabajoTitular"]').forEach(r => {
+                        r.required = true;
+                    });
+                } else {
+                    lugarTrabajoGroup.style.display = 'none';
+                    // Quitar requerido y limpiar selección de los radio buttons de lugar de trabajo
+                    document.querySelectorAll('input[name="lugarTrabajoTitular"]').forEach(r => {
+                        r.required = false;
+                        r.checked = false;
+                    });
+                }
             });
-        }
-        
-        // Configurar campos que muestran/ocultan según respuestas SI/NO
-        setupConditionalYesNoFields();
+        });
     }
     
-    // Configurar campos que se muestran/ocultan según respuestas SI/NO
-    function setupConditionalYesNoFields() {
-        // Lista de campos condicionales
-        const conditionalFields = [
-            { trigger: 'hermanosEnColegio', target: 'cursosHermanos' },
-            { trigger: 'perteneceProgramaSocial', target: 'cualProgramaSocial' },
-            { trigger: 'haRepetido', target: 'cursosRepetidos' },
-            { trigger: 'pertenecePIE', target: 'diagnosticoPIE' },
-            { trigger: 'padeceEnfermedad', target: 'cualEnfermedad' },
-            { trigger: 'tomaMedicamento', target: 'cualMedicamento' },
-            { trigger: 'esAlergico', target: 'cualAlergia' },
-            { trigger: 'medicamentoContraindicado', target: 'cualMedicamentoContraindicado' },
-            { trigger: 'problemaSaludEF', target: 'cualProblemaSaludEF' }
-        ];
+    // Configurar campos que muestran/ocultan según respuestas SI/NO
+    setupConditionalYesNoFields();
+}
+
+// Configurar campos que se muestran/ocultan según respuestas SI/NO
+function setupConditionalYesNoFields() {
+    // Lista de campos condicionales
+    const conditionalFields = [
+        { trigger: 'hermanosEnColegio', target: 'cursosHermanos' },
+        { trigger: 'perteneceProgramaSocial', target: 'cualProgramaSocial' },
+        { trigger: 'haRepetido', target: 'cursosRepetidos' },
+        { trigger: 'pertenecePIE', target: 'diagnosticoPIE' },
+        { trigger: 'padeceEnfermedad', target: 'cualEnfermedad' },
+        { trigger: 'tomaMedicamento', target: 'cualMedicamento' },
+        { trigger: 'esAlergico', target: 'cualAlergia' },
+        { trigger: 'medicamentoContraindicado', target: 'cualMedicamentoContraindicado' },
+        { trigger: 'problemaSaludEF', target: 'cualProblemaSaludEF' }
+    ];
+    
+    conditionalFields.forEach(field => {
+        const trigger = document.getElementById(field.trigger);
+        const target = document.getElementById(field.target);
         
-        conditionalFields.forEach(field => {
-            const trigger = document.getElementById(field.trigger);
-            const target = document.getElementById(field.target);
-            
-            if (trigger && target) {
-                // Configurar evento de cambio
-                trigger.addEventListener('change', function() {
-                    if (this.value === 'SI') {
-                        target.required = true;
-                        target.closest('.form-group').style.display = 'block';
-                    } else {
-                        target.required = false;
-                        target.closest('.form-group').style.display = 'none';
-                        target.value = '';
-                    }
-                });
-                
-                // Establecer estado inicial
-                if (trigger.value !== 'SI') {
+        if (trigger && target) {
+            // Configurar evento de cambio
+            trigger.addEventListener('change', function() {
+                if (this.value === 'SI') {
+                    target.required = true;
+                    target.closest('.form-group').style.display = 'block';
+                } else {
                     target.required = false;
                     target.closest('.form-group').style.display = 'none';
-                }
-            }
-        });
-    }
-    
-    // Navegar entre pestañas
-    function navigateToTab(tabId) {
-        // Ocultar todas las pestañas
-        document.querySelectorAll('.tab-content').forEach(tab => {
-            tab.classList.remove('active');
-        });
-        
-        // Mostrar la pestaña seleccionada
-        const targetTab = document.getElementById(tabId);
-        if (targetTab) {
-            targetTab.classList.add('active');
-            currentTab = tabId;
-            
-            // Actualizar pestañas activas en la navegación
-            document.querySelectorAll('.tab').forEach(tab => {
-                tab.classList.remove('active');
-                if (tab.getAttribute('data-tab') === tabId) {
-                    tab.classList.add('active');
+                    target.value = '';
                 }
             });
             
-            // Scroll al inicio de la sección
-            window.scrollTo(0, 0);
-        }
-    }
-    
-    // Validar pestaña actual
-    function validateCurrentTab() {
-        const currentTabElement = document.querySelector('.tab-content.active');
-        if (!currentTabElement) return true;
-        
-        const requiredFields = currentTabElement.querySelectorAll('[required]');
-        let isValid = true;
-        
-        for (let field of requiredFields) {
-            if (!field.value.trim()) {
-                isValid = false;
-                field.style.borderColor = 'red';
-                // Scroll al primer campo con error
-                if (isValid === false) {
-                    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    field.focus();
-                    break;
-                }
-            } else {
-                field.style.borderColor = '#ddd';
+            // Establecer estado inicial
+            if (trigger.value !== 'SI') {
+                target.required = false;
+                target.closest('.form-group').style.display = 'none';
             }
         }
+    });
+}
+
+// Navegar entre pestañas
+function navigateToTab(tabId) {
+    // Ocultar todas las pestañas
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Mostrar la pestaña seleccionada
+    const targetTab = document.getElementById(tabId);
+    if (targetTab) {
+        targetTab.classList.add('active');
+        currentTab = tabId;
         
-        if (!isValid) {
-            showFormAlert('Por favor, complete todos los campos obligatorios marcados en rojo', 'error');
+        // Actualizar pestañas activas en la navegación
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.classList.remove('active');
+            if (tab.getAttribute('data-tab') === tabId) {
+                tab.classList.add('active');
+            }
+        });
+        
+        // Scroll al inicio de la sección
+        window.scrollTo(0, 0);
+    }
+}
+
+// Validar pestaña actual
+function validateCurrentTab() {
+    const currentTabElement = document.querySelector('.tab-content.active');
+    if (!currentTabElement) return true;
+    
+    const requiredFields = currentTabElement.querySelectorAll('[required]');
+    let isValid = true;
+    
+    for (let field of requiredFields) {
+        if (!field.value.trim()) {
+            isValid = false;
+            field.style.borderColor = 'red';
+            field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            field.focus();
+            break;
+        } else {
+            field.style.borderColor = '#ddd';
         }
-        
-        return isValid;
     }
     
-    // ==============================================
-    // FUNCIONES PRINCIPALES
-    // ==============================================
+    if (!isValid) {
+        showFormAlert('Por favor, complete todos los campos obligatorios marcados en rojo', 'error');
+    }
     
-    // Manejar envío del formulario
-   async function handleFormSubmit(e) {
+    return isValid;
+}
+
+// ==============================================
+// FUNCIONES PRINCIPALES
+// ==============================================
+
+// Manejar envío del formulario
+async function handleFormSubmit(e) {
     if (e && e.preventDefault) e.preventDefault();
     
     if (!validateCompleteForm()) {
@@ -1255,17 +1446,14 @@ function generateAntecedentesSocialesSection() {
         matriculaData[key] = value;
     }
     convertirDatosAMayusculas(matriculaData);
+    normalizarDatosLaborales(matriculaData);
+    normalizarAceptacionTerminos(matriculaData);
+    normalizarCheckboxesSalud(matriculaData);
     
     // Agregar datos adicionales
     matriculaData.id = Date.now();
     matriculaData.fechaRegistro = new Date().toISOString();
     matriculaData.timestamp = new Date().toLocaleString();
-    
-    // Procesar checkboxes de salud
-    matriculaData.problemaVisual = document.getElementById('problemaVisual')?.checked ? 'SI' : 'NO';
-    matriculaData.problemaAuditivo = document.getElementById('problemaAuditivo')?.checked ? 'SI' : 'NO';
-    matriculaData.problemaCardiaco = document.getElementById('problemaCardiaco')?.checked ? 'SI' : 'NO';
-    matriculaData.problemaColumna = document.getElementById('problemaColumna')?.checked ? 'SI' : 'NO';
     
     // Primero: Guardar en localStorage
     const matriculas = JSON.parse(localStorage.getItem('matriculas')) || [];
@@ -1280,11 +1468,10 @@ function generateAntecedentesSocialesSection() {
     
     try {
         // Verificar si Google Sheets está configurado
-        
         window.googleSheets.configure(GOOGLE_SCRIPT_URL);
         
         if (!window.googleSheets.isConfigured) {
-        const scriptUrl = localStorage.getItem('googleSheetsScriptUrl');
+            const scriptUrl = localStorage.getItem('googleSheetsScriptUrl');
             if (!scriptUrl || !window.googleSheets) {
                 throw new Error('Google Sheets no está configurado');
             }
@@ -1308,23 +1495,7 @@ function generateAntecedentesSocialesSection() {
             // Mostrar mensaje de éxito
             showFormAlert('✅ Matrícula enviada correctamente a Google Sheets', 'success');
         
-        // Limpiar formulario después de 2 segundos
-        /*
-        setTimeout(() => {
-            const form = document.getElementById('matricula-form');
-            if (form) {
-                form.reset();
-                navigateToTab('datos-alumno');
-                
-                // Resetear campos condicionales
-                document.querySelectorAll('.form-group').forEach(group => {
-                    group.style.display = '';
-                });
-            }
-        }, 2000);
-        
-        return false;*/
-      // OPCIÓN 2: Preguntar si quiere limpiar el formulario (recomendado)
+            // Preguntar si quiere limpiar el formulario
             setTimeout(() => {
                 if (confirm('✅ Matrícula enviada exitosamente.\n\n¿Desea limpiar el formulario para una nueva matrícula?')) {
                     const form = document.getElementById('matricula-form');
@@ -1349,143 +1520,145 @@ function generateAntecedentesSocialesSection() {
     }
     
     return false;
-}   
+}
+
+// Validar formulario completo
+function validateCompleteForm() {
+    const requiredFields = document.querySelectorAll('[required]');
+    let isValid = true;
+    let firstErrorField = null;
     
-    
-    // Validar formulario completo
-    function validateCompleteForm() {
-        const requiredFields = document.querySelectorAll('[required]');
-        let isValid = true;
-        let firstErrorField = null;
-        
-        for (let field of requiredFields) {
-            if (!field.value.trim()) {
-                isValid = false;
-                field.style.borderColor = 'red';
-                if (!firstErrorField) {
-                    firstErrorField = field;
-                }
-            } else {
-                field.style.borderColor = '#ddd';
+    for (let field of requiredFields) {
+        const esInvalido = field.type === 'checkbox' ? !field.checked : !field.value.trim();
+        if (esInvalido) {
+            isValid = false;
+            field.style.borderColor = 'red';
+            if (!firstErrorField) {
+                firstErrorField = field;
             }
+        } else {
+            field.style.borderColor = '#ddd';
         }
-        
-        // Scroll al primer campo con error
-        if (firstErrorField) {
-            // Navegar a la pestaña del campo con error
-            const tabWithError = firstErrorField.closest('.tab-content');
-            if (tabWithError) {
-                const tabId = tabWithError.id;
-                navigateToTab(tabId);
-            }
-            
-            firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            firstErrorField.focus();
-        }
-        
-        return isValid;
     }
     
-    // Generar vista previa PDF
-    function previewPDF() {
+    // Scroll al primer campo con error
+    if (firstErrorField) {
+        // Navegar a la pestaña del campo con error
+        const tabWithError = firstErrorField.closest('.tab-content');
+        if (tabWithError) {
+            const tabId = tabWithError.id;
+            navigateToTab(tabId);
+        }
+        
+        firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstErrorField.focus();
+    }
+    
+    return isValid;
+}
+
+// Generar vista previa PDF
+function previewPDF() {
+    const formData = new FormData(document.getElementById('matricula-form'));
+    const matriculaData = {};
+    
+    for (let [key, value] of formData.entries()) {
+        matriculaData[key] = value;
+    }
+    convertirDatosAMayusculas(matriculaData);
+    normalizarDatosLaborales(matriculaData);
+    normalizarAceptacionTerminos(matriculaData);
+    normalizarCheckboxesSalud(matriculaData);
+    
+    if (!validateCompleteForm()) {
+        showFormAlert('Complete el formulario antes de generar el PDF', 'error');
+        return;
+    }
+    
+    // Usar la función global
+    if (typeof window.generatePDF === 'function') {
+        window.generatePDF(matriculaData);
+    } else {
+        showFormAlert('Función de PDF no disponible', 'error');
+    }
+}
+
+// Limpiar formulario
+function clearForm() {
+    if (confirm('¿Está seguro de que desea limpiar todo el formulario? Se perderán todos los datos no guardados.')) {
+        const form = document.getElementById('matricula-form');
+        if (form) {
+            form.reset();
+            navigateToTab('datos-alumno');
+            showFormAlert('Formulario limpiado', 'success');
+            
+            // Resetear campos condicionales
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.style.display = '';
+            });
+        }
+    }
+}
+
+// Exportar CSV del formulario actual
+function exportCurrentForm() {
+    if (typeof window.exportCurrentForm === 'function') {
+        // Validar formulario primero
+        if (!validateCompleteForm()) {
+            showFormAlert('Complete el formulario antes de exportar', 'error');
+            return;
+        }
+        
+        // Recopilar datos
         const formData = new FormData(document.getElementById('matricula-form'));
-        const matriculaData = {};
+        const data = {};
         
         for (let [key, value] of formData.entries()) {
-            matriculaData[key] = value;
+            data[key] = value;
         }
+        convertirDatosAMayusculas(data);
+        normalizarDatosLaborales(data);
+        normalizarAceptacionTerminos(data);
+        normalizarCheckboxesSalud(data);
         
-        if (!validateCompleteForm()) {
-            showFormAlert('Complete el formulario antes de generar el PDF', 'error');
-            return;
+        // Exportar
+        window.exportCurrentForm(data);
+    } else {
+        alert('Función de exportación CSV no disponible');
+    }
+}
+
+// Mostrar alerta en el formulario
+function showFormAlert(message, type) {
+    const alertElement = document.getElementById('form-alert');
+    if (!alertElement) {
+        // Crear elemento de alerta si no existe
+        const actionsDiv = document.querySelector('.actions');
+        if (actionsDiv) {
+            const newAlert = document.createElement('div');
+            newAlert.id = 'form-alert';
+            newAlert.className = `alert alert-${type} hidden`;
+            newAlert.textContent = message;
+            actionsDiv.parentNode.insertBefore(newAlert, actionsDiv.nextSibling);
+            newAlert.classList.remove('hidden');
+            
+            setTimeout(() => {
+                newAlert.classList.add('hidden');
+            }, 5000);
         }
-        
-        // Usar la función global
-        if (typeof window.generatePDF === 'function') {
-            window.generatePDF(matriculaData);
-        } else {
-            showFormAlert('Función de PDF no disponible', 'error');
-        }
+        return;
     }
     
-    // Limpiar formulario
-    function clearForm() {
-        if (confirm('¿Está seguro de que desea limpiar todo el formulario? Se perderán todos los datos no guardados.')) {
-            const form = document.getElementById('matricula-form');
-            if (form) {
-                form.reset();
-                navigateToTab('datos-alumno');
-                showFormAlert('Formulario limpiado', 'success');
-                
-                // Resetear campos condicionales
-                document.querySelectorAll('.form-group').forEach(group => {
-                    group.style.display = '';
-                });
-            }
-        }
-    }
+    alertElement.textContent = message;
+    alertElement.className = `alert alert-${type}`;
+    alertElement.classList.remove('hidden');
     
-    // Exportar CSV del formulario actual
-    function exportCurrentForm() {
-        if (typeof window.exportCurrentForm === 'function') {
-            // Validar formulario primero
-            if (!validateCompleteForm()) {
-                showFormAlert('Complete el formulario antes de exportar', 'error');
-                return;
-            }
-            
-            // Recopilar datos
-            const formData = new FormData(document.getElementById('matricula-form'));
-            const data = {};
-            
-            for (let [key, value] of formData.entries()) {
-                data[key] = value;
-            }
-            
-            // Agregar checkboxes de salud
-            data.problemaVisual = document.getElementById('problemaVisual')?.checked ? 'SI' : 'NO';
-            data.problemaAuditivo = document.getElementById('problemaAuditivo')?.checked ? 'SI' : 'NO';
-            data.problemaCardiaco = document.getElementById('problemaCardiaco')?.checked ? 'SI' : 'NO';
-            data.problemaColumna = document.getElementById('problemaColumna')?.checked ? 'SI' : 'NO';
-            
-            // Exportar
-            window.exportCurrentForm(data);
-        } else {
-            alert('Función de exportación CSV no disponible');
-        }
-    }
-    
-    // Mostrar alerta en el formulario
-    function showFormAlert(message, type) {
-        const alertElement = document.getElementById('form-alert');
-        if (!alertElement) {
-            // Crear elemento de alerta si no existe
-            const actionsDiv = document.querySelector('.actions');
-            if (actionsDiv) {
-                const newAlert = document.createElement('div');
-                newAlert.id = 'form-alert';
-                newAlert.className = `alert alert-${type} hidden`;
-                newAlert.textContent = message;
-                actionsDiv.parentNode.insertBefore(newAlert, actionsDiv.nextSibling);
-                newAlert.classList.remove('hidden');
-                
-                setTimeout(() => {
-                    newAlert.classList.add('hidden');
-                }, 5000);
-            }
-            return;
-        }
-        
-        alertElement.textContent = message;
-        alertElement.className = `alert alert-${type}`;
-        alertElement.classList.remove('hidden');
-        
-        setTimeout(() => {
-            alertElement.classList.add('hidden');
-        }, 5000);
-    }
-    
-    // Hacer funciones disponibles globalmente
-    window.validateCompleteForm = validateCompleteForm;
-    window.exportCurrentForm = exportCurrentForm;
-    window.navigateToTab = navigateToTab;
+    setTimeout(() => {
+        alertElement.classList.add('hidden');
+    }, 5000);
+}
+
+// Hacer funciones disponibles globalmente
+window.validateCompleteForm = validateCompleteForm;
+window.exportCurrentForm = exportCurrentForm;
+window.navigateToTab = navigateToTab;
