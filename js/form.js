@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Configurar botón de autocompletado para pruebas
+/*
 function setupTestAutofillButton() {
     let testBtn = document.getElementById('autofill-test-btn');
 
@@ -36,7 +37,7 @@ function setupTestAutofillButton() {
     if (testBtn) {
         testBtn.addEventListener('click', fillFormWithTestData);
     }
-}
+}*/
 
 // Rellenar formulario con datos de prueba válidos
 function fillFormWithTestData() {
